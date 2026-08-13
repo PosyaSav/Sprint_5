@@ -14,4 +14,3 @@ class TestLoginPageIncorrectPassword:
         login_page.click_on_registration_button()
         register_page.register(incorrect_len_password)
         assert register_page.wait_input_error().text == 'Некорректный пароль'
-

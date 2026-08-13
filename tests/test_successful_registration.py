@@ -1,5 +1,3 @@
-from selenium.webdriver.support.wait import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
 from pages.register_page import RegisterPage
 from pages.home_page import HomePage
 from pages.login_page import LoginPage
@@ -15,5 +13,4 @@ class TestRegisterPageSuccessfulRegistration:
         home_page.click_on_account_button()
         login_page.click_on_registration_button()
         register_page.register(correct_len_password)
-        WebDriverWait(driver, 10).until(EC.url_to_be(Urls.LOGIN_URL))
-        assert driver.current_url == Urls.LOGIN_URL
+        assert register_page.check_url_to_be_login_url() == Urls.LOGIN_URL

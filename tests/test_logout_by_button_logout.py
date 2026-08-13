@@ -1,6 +1,4 @@
 from data import Data
-from selenium.webdriver.support.wait import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
 from pages.account_profile_page import AccProfPage
 from pages.home_page import HomePage
 from pages.login_page import LoginPage
@@ -15,5 +13,4 @@ class TestAccProfPageLogoutByButtonLogout:
         login_page.login(Data.NAME_LOGIN, Data.PASSWORD_LOGIN)
         home_page.click_on_link_lk()
         acc_prof_page.click_on_logout_button()
-        WebDriverWait(driver, 10).until(EC.url_to_be(Urls.LOGIN_URL))
-        assert driver.current_url == Urls.LOGIN_URL
+        assert acc_prof_page.check_url_to_be_login_url() == Urls.LOGIN_URL

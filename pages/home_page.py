@@ -1,7 +1,6 @@
 from pages.base_page import BasePage
 from locators.home_page_locators import HomePageLocators
-from selenium.webdriver.support.wait import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
+from urls import Urls
 
 class HomePage(BasePage):
     def __init__(self, driver):
@@ -14,22 +13,26 @@ class HomePage(BasePage):
         self.click_element_with_wait(HomePageLocators.LINK_LK)
 
     def follow_sections_buns(self):
-        self.click_element_with_wait(HomePageLocators.SPAN_TOPPINGS)
-        WebDriverWait(self.driver, 10).until_not(EC.text_to_be_present_in_element(HomePageLocators.CSS_SEL, 'Булки'))
+        self.click_element_with_wait(HomePageLocators.SPAN_TOPPINGS)        
+        self.text_not_present(HomePageLocators.CSS_SEL, 'Булки')
         self.click_element_with_wait(HomePageLocators.SPAN_BUNS)
-        WebDriverWait(self.driver, 10).until(EC.text_to_be_present_in_element(HomePageLocators.CSS_SEL, 'Булки'))
+        self.text_present(HomePageLocators.CSS_SEL, 'Булки')
         elm = self.find_element_with_wait(HomePageLocators.CSS_SEL)
         return elm
 
     def follow_sections_sauces(self):
         self.click_element_with_wait(HomePageLocators.SPAN_SAUCES)
-        WebDriverWait(self.driver, 10).until(EC.text_to_be_present_in_element(HomePageLocators.CSS_SEL, 'Соусы'))
+        self.text_present(HomePageLocators.CSS_SEL, 'Соусы')
+        self.text_not_present(HomePageLocators.CSS_SEL, 'Булки')
         elm = self.find_element_with_wait(HomePageLocators.CSS_SEL)
         return elm
 
     def follow_sections_toppings(self):
         self.click_element_with_wait(HomePageLocators.SPAN_TOPPINGS)
-        WebDriverWait(self.driver, 10).until(EC.text_to_be_present_in_element(HomePageLocators.CSS_SEL, 'Начинки'))
-        WebDriverWait(self.driver, 10).until_not(EC.text_to_be_present_in_element(HomePageLocators.CSS_SEL, 'Булки'))        
+        self.text_present(HomePageLocators.CSS_SEL, 'Начинки')
+        self.text_not_present(HomePageLocators.CSS_SEL, 'Булки')
         elm = self.find_element_with_wait(HomePageLocators.CSS_SEL)
         return elm
+
+    def check_url_to_be_login_url(self):
+        return self.check_url(Urls.LOGIN_URL)

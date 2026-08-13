@@ -1,6 +1,6 @@
 from pages.base_page import BasePage  # pages
 from locators.login_page_locators import LoginPageLocators
-
+from urls import Urls
 
 class LoginPage(BasePage):
     def __init__(self, driver):
@@ -26,3 +26,6 @@ class LoginPage(BasePage):
 
     def click_on_back_home_logo(self):
         self.click_element_with_wait(LoginPageLocators.LOGO_LINK_BACK_HOME)
+
+    def check_url_to_be_home_url(self):
+        return self.check_url(Urls.HOME_URL)

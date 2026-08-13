@@ -1,6 +1,7 @@
 from pages.base_page import BasePage
 from locators.register_page_locators import RegisterPageLocators
 from utils import Utils
+from urls import Urls
 
 class RegisterPage(BasePage):
     def __init__(self, driver):
@@ -21,3 +22,6 @@ class RegisterPage(BasePage):
     def wait_input_error(self):
         elm = self.find_element_with_wait(RegisterPageLocators.PRG_INPUT_ERROR)
         return elm
+
+    def check_url_to_be_login_url(self):
+        return self.check_url(Urls.LOGIN_URL)
