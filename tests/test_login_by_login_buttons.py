@@ -33,7 +33,7 @@ def test_register_page_login_by_button_login(driver, name_login, password_login)
     WebDriverWait(driver, 10).until(EC.url_to_be(Urls.HOME_URL))
     assert driver.current_url == Urls.HOME_URL
 
-    assert 1==1
+    
 
 def test_forgot_password_page_login_by_button_login(driver, name_login, password_login):  #   вход через кнопку в форме восстановления пароля.
     home_page = HomePage(driver)
@@ -45,4 +45,4 @@ def test_forgot_password_page_login_by_button_login(driver, name_login, password
     login_page.login(name_login, password_login)
     WebDriverWait(driver, 10).until(EC.url_to_be(Urls.HOME_URL))
     assert driver.current_url == Urls.HOME_URL
-    assert 1==1
+    
