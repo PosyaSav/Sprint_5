@@ -8,7 +8,7 @@ from pages.register_page import RegisterPage
 from urls import Urls
 
 class TestHomePageLoginByLoginButtons:
-    def test_home_page_login_by_button_login(driver):   #   вход по кнопке «Войти в аккаунт» на главной,
+    def test_home_page_login_by_button_login(self, driver):   #   вход по кнопке «Войти в аккаунт» на главной,
         home_page = HomePage(driver)
         login_page = LoginPage(driver)      
         home_page.click_on_account_button()
@@ -16,7 +16,7 @@ class TestHomePageLoginByLoginButtons:
         WebDriverWait(driver, 10).until(EC.url_to_be(Urls.HOME_URL))
         assert driver.current_url == Urls.HOME_URL
 
-    def test_home_page_login_by_button_lk(driver):    #   вход через кнопку «Личный кабинет»,
+    def test_home_page_login_by_button_lk(self, driver):    #   вход через кнопку «Личный кабинет»,
         home_page = HomePage(driver)
         login_page = LoginPage(driver)
         home_page.click_on_link_lk()
@@ -24,7 +24,7 @@ class TestHomePageLoginByLoginButtons:
         WebDriverWait(driver, 10).until(EC.url_to_be(Urls.HOME_URL))
         assert driver.current_url == Urls.HOME_URL
 
-    def test_register_page_login_by_button_login(driver): #   вход через кнопку в форме регистрации,
+    def test_register_page_login_by_button_login(self, driver): #   вход через кнопку в форме регистрации,
         home_page = HomePage(driver)
         login_page = LoginPage(driver)
         register_page = RegisterPage(driver)
@@ -37,7 +37,7 @@ class TestHomePageLoginByLoginButtons:
 
         
 
-    def test_forgot_password_page_login_by_button_login(driver):  #   вход через кнопку в форме восстановления пароля.
+    def test_forgot_password_page_login_by_button_login(self, driver):  #   вход через кнопку в форме восстановления пароля.
         home_page = HomePage(driver)
         login_page = LoginPage(driver)
         forgot_password_page = ForgotPasswordPage(driver)

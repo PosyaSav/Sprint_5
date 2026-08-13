@@ -25,4 +25,4 @@ class LoginPage(BasePage):
         self.click_element_with_wait(LoginPageLocators.LINK_BACK_HOME)
 
     def click_on_back_home_logo(self):
-            self.click_element_with_wait(LoginPageLocators.LOGO_LINK_BACK_HOME)
+        self.click_element_with_wait(LoginPageLocators.LOGO_LINK_BACK_HOME)

@@ -17,3 +17,7 @@ class RegisterPage(BasePage):
 
     def click_on_login_button(self):
         self.click_element_with_wait(RegisterPageLocators.LINK_LOGIN)
+    
+    def wait_input_error(self):
+        elm = self.find_element_with_wait(RegisterPageLocators.PRG_INPUT_ERROR)
+        return elm

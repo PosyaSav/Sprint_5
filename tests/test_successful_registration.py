@@ -8,7 +8,7 @@ from urls import Urls
 correct_len_password = 6
 
 class TestRegisterPageSuccessfulRegistration:
-    def test_successful_registration(driver):
+    def test_successful_registration(self, driver):
         home_page = HomePage(driver)
         register_page = RegisterPage(driver)
         login_page = LoginPage(driver)

@@ -8,4 +8,4 @@ class LoginPageLocators:
     LINK_FORGOT_PASSWORD = [By.XPATH, ".//a[@href='/forgot-password']"] # ссылка для перехода на стр восстан. пароля    
     LINK_BACK_HOME = [By.XPATH, ".//li/a[@href='/']"]  # ссылка Переход из личного кабинета в конструктор
     LOGO_LINK_BACK_HOME = [By.XPATH, ".//div/a[@href='/']"]  # ссылка Переход из личного кабинета в конструктор
-    PRG_INPUT_ERROR = [By.XPATH, ".//p[text()='Некорректный пароль']"] # текс при некорретном пароле
+    #PRG_INPUT_ERROR = [By.XPATH, ".//p[text()='Некорректный пароль']"] # текс при некорретном пароле
