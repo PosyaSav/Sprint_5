@@ -1,6 +1,6 @@
 from selenium.webdriver.common.by import By
 
-a=".tab_tab_type_current__2BEPc>span"
+
 
 class HomePageLocators:
     LINK_LK = [By.XPATH, ".//a[@href='/account']"] # ссылка Переход в личный кабинет на главной стр.
@@ -10,4 +10,4 @@ class HomePageLocators:
     SPAN_SAUCES = [By.XPATH, ".//span[text()='Соусы']"]   # переключение на секцию 'Соусы'
     SPAN_TOPPINGS = [By.XPATH, ".//span[text()='Начинки']"]   # переключение на секцию 'Начинки'
 
-    CSS_SEL = [By.CSS_SELECTOR, a]  # CSS селектор для проверки переключения между секциями
+    CSS_SEL = [By.CSS_SELECTOR, ".tab_tab_type_current__2BEPc>span"]  # CSS селектор для проверки переключения между секциями
